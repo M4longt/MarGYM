@@ -332,8 +332,8 @@
       </section>
 
       <!-- Widget Interactivo de Caminadora -->
-      <section id="treadmill-card" class="bg-gradient-to-br from-cardbg to-cardbg2 border border-cardborder rounded-2xl p-4 transition-colors">
-        <div class="flex items-start justify-between gap-2 mb-3">
+      <section id="treadmill-card" class="bg-gradient-to-br from-cardbg to-cardbg2 border border-cardborder rounded-2xl p-4 transition-colors space-y-3">
+        <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <div class="w-10 h-10 rounded-xl bg-amberacc/15 text-amberacc flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -350,12 +350,12 @@
           </button>
         </div>
 
-        <div class="bg-black/30 border border-slate-800 rounded-xl p-2.5 mb-3 text-xs text-slate-300 space-y-1">
+        <div class="bg-black/30 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-300 space-y-1">
           <p><strong class="text-amberacc">Sugerencia principiante:</strong> <span id="treadmill-warmup-text"></span></p>
         </div>
 
         <!-- Presets -->
-        <div class="grid grid-cols-4 gap-1.5 mb-3">
+        <div class="grid grid-cols-4 gap-1.5">
           <button onclick="setTreadmillPreset(600, '10 min')" class="min-h-[38px] rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">10 min</button>
           <button onclick="setTreadmillPreset(900, '15 min')" class="min-h-[38px] rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">15 min</button>
           <button onclick="setTreadmillPreset(1200, '20 min')" class="min-h-[38px] rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">20 min</button>
@@ -379,6 +379,77 @@
             </button>
           </div>
         </div>
+
+        <!-- Registro detallado de Caminadora -->
+        <div class="pt-3 border-t border-slate-800/90 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-300">Registrar datos de hoy</span>
+            <div class="flex items-center bg-bgdeep border border-slate-800 rounded-lg p-0.5">
+              <button id="tm-dist-km" onclick="setDistanceUnit('km')" class="px-2 py-0.5 rounded-md text-[10px] font-bold transition">km</button>
+              <button id="tm-dist-mi" onclick="setDistanceUnit('mi')" class="px-2 py-0.5 rounded-md text-[10px] font-bold transition">mi</button>
+            </div>
+          </div>
+
+          <!-- Tipo: Caminata / Trote / Carrera -->
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="tm-mode-caminata" onclick="setTreadmillActivity('caminata')" class="min-h-[34px] rounded-xl text-[11px] font-bold border transition">🚶 Caminata</button>
+            <button id="tm-mode-trote" onclick="setTreadmillActivity('trote')" class="min-h-[34px] rounded-xl text-[11px] font-bold border transition">🏃 Trote</button>
+            <button id="tm-mode-carrera" onclick="setTreadmillActivity('carrera')" class="min-h-[34px] rounded-xl text-[11px] font-bold border transition">⚡ Carrera</button>
+          </div>
+
+          <!-- Inputs: Tiempo, Distancia, Inclinación -->
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="tm-input-min" class="block text-[10px] font-semibold text-slate-400 mb-1">Tiempo (min)</label>
+              <input
+                id="tm-input-min"
+                type="number"
+                inputmode="decimal"
+                placeholder="15"
+                oninput="updateTreadmillField('minutes', this.value)"
+                class="w-full min-h-[40px] bg-bgdeep border border-slate-700 focus:border-amberacc focus:outline-none rounded-xl text-center text-sm font-bold text-white"
+              />
+            </div>
+            <div>
+              <label for="tm-input-dist" id="tm-dist-label" class="block text-[10px] font-semibold text-slate-400 mb-1">Distancia (km)</label>
+              <input
+                id="tm-input-dist"
+                type="number"
+                inputmode="decimal"
+                step="0.01"
+                placeholder="1.5"
+                oninput="updateTreadmillField('distance', this.value)"
+                class="w-full min-h-[40px] bg-bgdeep border border-slate-700 focus:border-amberacc focus:outline-none rounded-xl text-center text-sm font-bold text-white"
+              />
+            </div>
+            <div>
+              <label for="tm-input-inc" class="block text-[10px] font-semibold text-slate-400 mb-1">Inclinación (%)</label>
+              <input
+                id="tm-input-inc"
+                type="number"
+                inputmode="decimal"
+                step="0.5"
+                placeholder="0"
+                oninput="updateTreadmillField('incline', this.value)"
+                class="w-full min-h-[40px] bg-bgdeep border border-slate-700 focus:border-amberacc focus:outline-none rounded-xl text-center text-sm font-bold text-white"
+              />
+            </div>
+          </div>
+
+          <!-- Accesos rápidos de inclinación -->
+          <div class="flex items-center justify-between gap-1.5 text-[10px]">
+            <span class="text-slate-400 font-medium">Inclinación rápida:</span>
+            <div class="flex gap-1">
+              <button onclick="setTreadmillIncline('0')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">0%</button>
+              <button onclick="setTreadmillIncline('2')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">2%</button>
+              <button onclick="setTreadmillIncline('5')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">5%</button>
+              <button onclick="setTreadmillIncline('8')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">8%</button>
+            </div>
+          </div>
+
+          <!-- Conversión en vivo + ritmo estimado -->
+          <div id="tm-live-summary" class="hidden bg-black/30 border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-300 flex flex-wrap items-center justify-between gap-1.5"></div>
+        </div>
       </section>
 
       <!-- Lista de Ejercicios de Fuerza -->
@@ -400,8 +471,8 @@
     <!-- ==================== PESTAÑA 2: MÁQUINAS ==================== -->
     <main id="tab-maquinas" class="hidden flex-1 px-4 pt-4 space-y-4 pb-8">
       <div>
-        <h2 class="text-xl font-extrabold text-white">Tus 5 Equipos</h2>
-        <p class="text-xs text-slate-400 mt-0.5">Guía visual de tus máquinas reales y qué ejercicios hacer en cada una.</p>
+        <h2 class="text-xl font-extrabold text-white">Tus 6 Equipos</h2>
+        <p class="text-xs text-slate-400 mt-0.5">Guía visual de tus máquinas y pesas reales y qué ejercicios hacer en cada una.</p>
       </div>
 
       <div class="bg-emeraldacc/10 border border-emeraldacc/30 rounded-2xl p-3.5 text-xs text-slate-200 space-y-1.5">
@@ -423,17 +494,38 @@
 
     <!-- ==================== PESTAÑA 3: PROGRESO ==================== -->
     <main id="tab-progreso" class="hidden flex-1 px-4 pt-4 space-y-4 pb-8">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-2">
         <div>
           <h2 class="text-xl font-extrabold text-white">Tu Progreso</h2>
           <p class="text-xs text-slate-400">Meta semanal: 2 a 3 entrenamientos</p>
         </div>
-        <!-- Selector Unidad Global lb / kg -->
-        <div class="flex items-center bg-cardbg border border-cardborder rounded-xl p-1">
-          <button id="unit-btn-lb" onclick="setUnit('lb')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">lb</button>
-          <button id="unit-btn-kg" onclick="setUnit('kg')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">kg</button>
+        <!-- Selectores Unidad Global lb/kg y km/mi -->
+        <div class="flex items-center gap-1.5">
+          <div class="flex items-center bg-cardbg border border-cardborder rounded-xl p-1">
+            <button id="unit-btn-lb" onclick="setUnit('lb')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">lb</button>
+            <button id="unit-btn-kg" onclick="setUnit('kg')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">kg</button>
+          </div>
+          <div class="flex items-center bg-cardbg border border-cardborder rounded-xl p-1">
+            <button id="dist-btn-km" onclick="setDistanceUnit('km')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">km</button>
+            <button id="dist-btn-mi" onclick="setDistanceUnit('mi')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">mi</button>
+          </div>
         </div>
       </div>
+
+      <!-- Tarjeta Motivadora: Nivel + Racha -->
+      <section id="motivation-card" class="bg-gradient-to-br from-emeraldacc/15 via-cardbg to-cardbg2 border border-emeraldacc/30 rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span id="level-badge" class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emeraldacc/20 text-emeraldacc">Nivel 1 • Iniciando</span>
+            <h3 id="motivation-title" class="text-base font-extrabold text-white mt-1">Tu primer paso cuenta</h3>
+          </div>
+          <div class="text-right shrink-0 bg-bgdeep/80 border border-cardborder rounded-xl px-3 py-1.5">
+            <p class="text-[10px] text-slate-400 font-semibold">Racha</p>
+            <p id="streak-value" class="text-base font-extrabold text-amberacc leading-tight">0 sem</p>
+          </div>
+        </div>
+        <p id="motivation-subtitle" class="text-xs text-slate-300 leading-relaxed"></p>
+      </section>
 
       <!-- Tarjeta Meta Semanal -->
       <section class="bg-cardbg border border-cardborder rounded-2xl p-4 space-y-3">
@@ -455,20 +547,81 @@
         <div id="weekly-calendar" class="grid grid-cols-7 gap-1.5 pt-1"></div>
       </section>
 
-      <!-- Estadísticas Totales -->
-      <section class="grid grid-cols-3 gap-2.5">
-        <div class="bg-cardbg border border-cardborder rounded-2xl p-3 text-center">
-          <p class="text-[11px] text-slate-400">Sesiones</p>
+      <!-- Estadísticas Totales (Fuerza + Tiempo) -->
+      <section class="grid grid-cols-2 gap-2.5">
+        <div class="bg-cardbg border border-cardborder rounded-2xl p-3.5">
+          <p class="text-[11px] text-slate-400 font-medium">Sesiones y Tiempo</p>
           <p id="stat-total-sessions" class="text-xl font-extrabold text-white mt-0.5">0</p>
+          <p id="stat-total-time" class="text-[11px] text-emeraldacc font-semibold mt-0.5">0 min acumulados</p>
         </div>
-        <div class="bg-cardbg border border-cardborder rounded-2xl p-3 text-center">
-          <p class="text-[11px] text-slate-400">Series</p>
-          <p id="stat-total-sets" class="text-xl font-extrabold text-emeraldacc mt-0.5">0</p>
+        <div class="bg-cardbg border border-cardborder rounded-2xl p-3.5">
+          <p class="text-[11px] text-slate-400 font-medium">Fuerza Total</p>
+          <p id="stat-total-volume" class="text-xl font-extrabold text-amberacc mt-0.5">0 lb</p>
+          <p id="stat-total-sets" class="text-[11px] text-slate-400 font-semibold mt-0.5">0 series completadas</p>
         </div>
-        <div class="bg-cardbg border border-cardborder rounded-2xl p-3 text-center">
-          <p class="text-[11px] text-slate-400">Volumen</p>
-          <p id="stat-total-volume" class="text-lg font-extrabold text-amberacc mt-0.5">0</p>
+      </section>
+
+      <!-- Resumen de Caminadora / Cardio -->
+      <section class="bg-cardbg border border-cardborder rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-amberacc/15 text-amberacc flex items-center justify-center text-sm">🏃</span>
+            <div>
+              <h3 class="text-sm font-extrabold text-white leading-tight">Resumen de Caminadora</h3>
+              <p id="cardio-sessions-count" class="text-[11px] text-slate-400">0 sesiones registradas</p>
+            </div>
+          </div>
+          <span id="cardio-alt-dist" class="text-[11px] font-semibold text-amberacc bg-amberacc/10 px-2 py-1 rounded-lg">0 mi</span>
         </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <div class="bg-bgdeep border border-slate-800 rounded-xl p-2.5 text-center">
+            <p class="text-[10px] text-slate-400">Distancia</p>
+            <p id="stat-cardio-dist" class="text-sm font-extrabold text-white mt-0.5">0 km</p>
+          </div>
+          <div class="bg-bgdeep border border-slate-800 rounded-xl p-2.5 text-center">
+            <p class="text-[10px] text-slate-400">Tiempo</p>
+            <p id="stat-cardio-min" class="text-sm font-extrabold text-emeraldacc mt-0.5">0 min</p>
+          </div>
+          <div class="bg-bgdeep border border-slate-800 rounded-xl p-2.5 text-center">
+            <p class="text-[10px] text-slate-400">Inclinación</p>
+            <p id="stat-cardio-inc" class="text-sm font-extrabold text-amberacc mt-0.5">0% prom</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gráfica Visual de Evolución -->
+      <section class="bg-cardbg border border-cardborder rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-white">Evolución Reciente</h3>
+          <div class="flex items-center bg-bgdeep border border-slate-800 rounded-lg p-0.5 text-[10px]">
+            <button id="chart-tab-weeks" onclick="setProgressChartMode('weeks')" class="px-2 py-1 rounded-md font-bold transition">Semanas</button>
+            <button id="chart-tab-volume" onclick="setProgressChartMode('volume')" class="px-2 py-1 rounded-md font-bold transition">Fuerza</button>
+            <button id="chart-tab-cardio" onclick="setProgressChartMode('cardio')" class="px-2 py-1 rounded-md font-bold transition">Cardio</button>
+          </div>
+        </div>
+        <div id="progress-chart-container" class="w-full"></div>
+      </section>
+
+      <!-- Récords Personales (PRs) por Ejercicio -->
+      <section class="bg-cardbg border border-cardborder rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-extrabold text-white">Tus Récords de Fuerza</h3>
+            <p class="text-[11px] text-slate-400">Mejor peso registrado y mejora acumulada</p>
+          </div>
+          <span class="text-xs font-bold text-emeraldacc">🏆 PRs</span>
+        </div>
+        <div id="pr-container" class="space-y-2"></div>
+      </section>
+
+      <!-- Logros / Hitos -->
+      <section class="bg-cardbg border border-cardborder rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-white">Logros Desbloqueados</h3>
+          <span id="achievements-count" class="text-[11px] font-bold text-amberacc">0 / 6</span>
+        </div>
+        <div id="achievements-container" class="grid grid-cols-2 gap-2"></div>
       </section>
 
       <!-- Historial de Sesiones -->
@@ -1020,9 +1173,9 @@
             phaseText: 'Baja al pecho alto → Empuja arriba',
             ytQuery: 'como hacer press inclinado con barra tecnica principiantes',
             guide: {
-              pos: 'Acuéstate en el banco inclinado con pies firmes. Empieza solo con la barra (sin discos) o peso muy ligero.',
-              mov: 'Baja la barra de forma controlada hacia la parte superior del pecho y empuja arriba en línea recta.',
-              resp: 'Inhala al bajar la barra; exhala al empujar.',
+              pos: 'Acuéstate en el banco inclinado con pies firmes. Empieza solo con la barra (sin discos) o usa mancuernas ligeras en el banco ajustable si la barra (~45 lb / 20 kg) aún se siente pesada.',
+              mov: 'Baja la barra o mancuernas de forma controlada hacia la parte superior del pecho y empuja arriba en línea recta.',
+              resp: 'Inhala al bajar; exhala al empujar.',
               avoid: 'No rebotes la barra en el pecho ni abras los codos a 90° (mantén ~45°).'
             }
           },
@@ -1196,9 +1349,16 @@
       {
         name: '5. Banco Libre Ajustable',
         tag: 'Multiposición',
-        desc: 'Súper versátil para sentadillas guiadas, glúteos y abdomen seguro.',
+        desc: 'Súper versátil para sentadillas guiadas, glúteos, press con mancuernas y abdomen seguro.',
         exercises: ['Sentadilla al Banco (Box Squat)', 'Puente de Glúteo / Hip Thrust', 'Plancha Inclinada', 'Crunch en Banco'],
         tip: 'Comprueba que el seguro del respaldo esté bien encajado antes de recostarte.'
+      },
+      {
+        name: '6. Mancuernas de Diferentes Pesos',
+        tag: 'Peso Libre Progresivo',
+        desc: 'Ideales para aprender técnica con poco peso, equilibrar ambos lados del cuerpo y sustituir la barra olímpica mientras ganas fuerza.',
+        exercises: ['Sentadilla Goblet / al Banco', 'Press Inclinado con Mancuernas', 'Curl de Bíceps Alterno', 'Press de Hombro Sentado'],
+        tip: 'Elige un peso que te permita hacer las últimas 2 repeticiones con esfuerzo pero sin perder postura.'
       }
     ];
 
@@ -1206,14 +1366,28 @@
     // 3. ESTADO GLOBAL Y LOCALSTORAGE
     // =========================================================================
     const STORAGE_KEY = 'mgp_state_v2';
+    const KM_PER_MILE = 1.60934;
+    const LB_PER_KG = 2.20462;
+
+    function createDefaultTreadmillLog() {
+      return {
+        mode: 'caminata',
+        minutes: '',
+        distance: '',
+        incline: '0'
+      };
+    }
 
     let state = {
       activeTab: 'entrenar',
       activeDay: 'A',
       unit: 'lb',
+      distanceUnit: 'km',
+      progressChartMode: 'weeks',
       soundEnabled: true,
       sessionStartTime: null,
       treadmillDone: false,
+      treadmillLog: createDefaultTreadmillLog(),
       workouts: {},
       lastWeights: {},
       history: []
@@ -1223,7 +1397,12 @@
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
-          state = { ...state, ...JSON.parse(saved) };
+          const parsed = JSON.parse(saved);
+          state = {
+            ...state,
+            ...parsed,
+            treadmillLog: { ...createDefaultTreadmillLog(), ...(parsed.treadmillLog || {}) }
+          };
         }
       } catch (e) {
         console.warn('Error cargando estado:', e);
@@ -1239,6 +1418,28 @@
       }
     }
 
+    function convertWeightValue(val, fromUnit, toUnit) {
+      const num = parseFloat(val);
+      if (!Number.isFinite(num)) return 0;
+      if (!fromUnit || !toUnit || fromUnit === toUnit) return num;
+      return fromUnit === 'kg' ? num * LB_PER_KG : num / LB_PER_KG;
+    }
+
+    function kmToDisplayDist(km, unit) {
+      const num = parseFloat(km) || 0;
+      return unit === 'mi' ? num / KM_PER_MILE : num;
+    }
+
+    function displayDistToKm(dist, unit) {
+      const num = parseFloat(dist) || 0;
+      return unit === 'mi' ? num * KM_PER_MILE : num;
+    }
+
+    function formatDistNum(n) {
+      if (!Number.isFinite(n) || n <= 0) return '0';
+      return n >= 10 ? n.toFixed(1) : n.toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+    }
+
     function ensureDayInitialized(dayId) {
       if (!state.workouts[dayId]) state.workouts[dayId] = {};
       ROUTINES[dayId].exercises.forEach(ex => {
@@ -1248,7 +1449,8 @@
           state.workouts[dayId][ex.id] = Array.from({ length: ex.targetSets }, () => ({
             weight: defaultWeight,
             reps: defaultReps,
-            done: false
+            done: false,
+            customWeight: false
           }));
         }
       });
@@ -1360,6 +1562,7 @@
       document.getElementById('session-unit-badge').textContent = `Unidad: ${state.unit}`;
 
       renderTreadmillDoneUI();
+      renderTreadmillLogUI();
 
       const container = document.getElementById('exercises-container');
       container.innerHTML = '';
@@ -1382,21 +1585,23 @@
             </div>
             <div class="col-span-4">
               <input
+                id="weight-${ex.id}-${sIdx}"
                 type="number"
                 inputmode="decimal"
-                placeholder="0"
+                placeholder="${sIdx === 0 ? 'Peso' : '0'}"
                 value="${s.weight}"
-                onchange="updateSetValue('${ex.id}', ${sIdx}, 'weight', this.value)"
-                class="w-full min-h-[44px] bg-bgdeep border border-slate-700 focus:border-emeraldacc focus:outline-none rounded-xl text-center text-sm font-bold text-white"
+                oninput="updateSetValue('${ex.id}', ${sIdx}, 'weight', this.value)"
+                class="w-full min-h-[44px] bg-bgdeep border ${sIdx === 0 ? 'border-slate-600' : 'border-slate-700'} focus:border-emeraldacc focus:outline-none rounded-xl text-center text-sm font-bold text-white"
               />
             </div>
             <div class="col-span-4">
               <input
+                id="reps-${ex.id}-${sIdx}"
                 type="number"
                 inputmode="numeric"
                 placeholder="${ex.targetReps}"
                 value="${s.reps}"
-                onchange="updateSetValue('${ex.id}', ${sIdx}, 'reps', this.value)"
+                oninput="updateSetValue('${ex.id}', ${sIdx}, 'reps', this.value)"
                 class="w-full min-h-[44px] bg-bgdeep border border-slate-700 focus:border-emeraldacc focus:outline-none rounded-xl text-center text-sm font-bold text-white"
               />
             </div>
@@ -1511,6 +1716,10 @@
           </div>
 
           <!-- Encabezado Tabla de Series -->
+          <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1.5 px-0.5">
+            <span>Tip: el peso de Serie 1 autocompleta las demás</span>
+            <button onclick="applyWeightToAll('${ex.id}')" class="text-emeraldacc hover:underline font-bold">↻ Igualar todas</button>
+          </div>
           <div class="grid grid-cols-12 gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 pb-1 border-b border-slate-800 mb-1">
             <div class="col-span-2 text-center">Serie</div>
             <div class="col-span-4 text-center">Peso (${state.unit})</div>
@@ -1523,13 +1732,24 @@
           </div>
 
           <!-- Acciones inferiores de la tarjeta -->
-          <div class="mt-2.5 pt-2 border-t border-slate-800/60 flex justify-between items-center">
-            <button
-              onclick="addSet('${ex.id}')"
-              class="min-h-[38px] px-3 rounded-xl bg-slate-800/70 hover:bg-slate-800 text-slate-300 hover:text-emeraldacc text-xs font-semibold transition"
-            >
-              + Agregar serie
-            </button>
+          <div class="mt-2.5 pt-2 border-t border-slate-800/60 flex justify-between items-center gap-1.5">
+            <div class="flex items-center gap-1.5">
+              <button
+                onclick="addSet('${ex.id}')"
+                class="min-h-[38px] px-3 rounded-xl bg-slate-800/70 hover:bg-slate-800 text-slate-300 hover:text-emeraldacc text-xs font-semibold transition"
+              >
+                + Serie
+              </button>
+              ${sets.length > 1 ? `
+                <button
+                  onclick="removeLastSet('${ex.id}')"
+                  aria-label="Quitar última serie"
+                  class="min-h-[38px] px-2.5 rounded-xl bg-slate-800/50 hover:bg-red-500/20 text-slate-400 hover:text-red-400 text-xs font-semibold transition"
+                >
+                  − Quitar
+                </button>
+              ` : ''}
+            </div>
             <button
               onclick="startRestTimer(${ex.restSec})"
               class="min-h-[38px] px-3 rounded-xl text-slate-400 hover:text-emeraldacc text-xs font-medium transition flex items-center gap-1"
@@ -1574,9 +1794,48 @@
 
     function updateSetValue(exId, setIdx, field, value) {
       if (!state.sessionStartTime) state.sessionStartTime = Date.now();
-      state.workouts[state.activeDay][exId][setIdx][field] = value;
-      if (field === 'weight' && value !== '') state.lastWeights[exId] = value;
+      const sets = state.workouts[state.activeDay][exId];
+      sets[setIdx][field] = value;
+
+      if (field === 'weight') {
+        if (value !== '') state.lastWeights[exId] = value;
+
+        if (setIdx === 0) {
+          // Autocompletar series siguientes que aún no estén terminadas ni personalizadas manualmente
+          for (let i = 1; i < sets.length; i++) {
+            if (!sets[i].done && !sets[i].customWeight) {
+              sets[i].weight = value;
+              const el = document.getElementById(`weight-${exId}-${i}`);
+              if (el) el.value = value;
+            }
+          }
+        } else {
+          // El usuario modificó esta serie individualmente: marcar como personalizada
+          sets[setIdx].customWeight = true;
+        }
+      }
       saveState();
+    }
+
+    function applyWeightToAll(exId) {
+      const sets = state.workouts[state.activeDay][exId];
+      if (!sets || sets.length === 0) return;
+      const baseWeight = sets[0].weight;
+      if (baseWeight === '' || baseWeight === undefined) {
+        showToast('Escribe primero el peso en la Serie 1.');
+        return;
+      }
+      sets.forEach((s, idx) => {
+        if (idx > 0 && !s.done) {
+          s.weight = baseWeight;
+          s.customWeight = false;
+          const el = document.getElementById(`weight-${exId}-${idx}`);
+          if (el) el.value = baseWeight;
+        }
+      });
+      state.lastWeights[exId] = baseWeight;
+      saveState();
+      showToast(`Peso (${baseWeight} ${state.unit}) aplicado a las series pendientes.`);
     }
 
     function toggleSetDone(exId, setIdx, restSec) {
@@ -1592,7 +1851,15 @@
     function addSet(exId) {
       const sets = state.workouts[state.activeDay][exId];
       const prev = sets[sets.length - 1] || { weight: '', reps: '10' };
-      sets.push({ weight: prev.weight, reps: prev.reps, done: false });
+      sets.push({ weight: prev.weight, reps: prev.reps, done: false, customWeight: false });
+      saveState();
+      renderWorkoutTab();
+    }
+
+    function removeLastSet(exId) {
+      const sets = state.workouts[state.activeDay][exId];
+      if (sets.length <= 1) return;
+      sets.pop();
       saveState();
       renderWorkoutTab();
     }
@@ -1656,8 +1923,12 @@
           } else {
             pauseTreadmill();
             state.treadmillDone = true;
+            if (!state.treadmillLog.minutes && treadmillInitial > 0) {
+              state.treadmillLog.minutes = String(Math.round(treadmillInitial / 60));
+            }
             saveState();
             renderTreadmillDoneUI();
+            renderTreadmillLogUI();
             playGentleChime();
             showToast('¡Caminata completada! Ahora a fuerza.');
           }
@@ -1670,6 +1941,12 @@
       treadmillRunning = false;
       clearInterval(treadmillInterval);
       document.getElementById('btn-treadmill-toggle').textContent = 'Iniciar';
+      // Si en modo libre acumuló al menos 1 min y el campo minutos está vacío, sugerirlo
+      if (treadmillIsStopwatch && treadmillSeconds >= 60 && !state.treadmillLog.minutes) {
+        state.treadmillLog.minutes = String(Math.round(treadmillSeconds / 60));
+        saveState();
+        renderTreadmillLogUI();
+      }
     }
 
     function resetTreadmill() {
@@ -1680,8 +1957,135 @@
 
     function toggleTreadmillDone() {
       state.treadmillDone = !state.treadmillDone;
+      if (state.treadmillDone && !state.treadmillLog.minutes) {
+        const elapsedSec = treadmillIsStopwatch ? treadmillSeconds : (treadmillInitial - treadmillSeconds);
+        const fallbackMin = elapsedSec >= 60 ? Math.round(elapsedSec / 60) : (treadmillInitial > 0 ? Math.round(treadmillInitial / 60) : 10);
+        state.treadmillLog.minutes = String(fallbackMin);
+      }
       saveState();
       renderTreadmillDoneUI();
+      renderTreadmillLogUI();
+    }
+
+    function setTreadmillActivity(mode) {
+      state.treadmillLog.mode = mode;
+      saveState();
+      renderTreadmillLogUI();
+    }
+
+    function setTreadmillIncline(val) {
+      state.treadmillLog.incline = String(val);
+      const inp = document.getElementById('tm-input-inc');
+      if (inp) inp.value = String(val);
+      saveState();
+      updateTreadmillLiveSummary();
+    }
+
+    function updateTreadmillField(field, value) {
+      if (!state.sessionStartTime && value !== '') state.sessionStartTime = Date.now();
+      state.treadmillLog[field] = value;
+      if ((field === 'minutes' || field === 'distance') && parseFloat(value) > 0 && !state.treadmillDone) {
+        state.treadmillDone = true;
+        renderTreadmillDoneUI();
+      }
+      saveState();
+      updateTreadmillLiveSummary();
+    }
+
+    function setDistanceUnit(newUnit) {
+      const oldUnit = state.distanceUnit || 'km';
+      if (oldUnit !== newUnit && state.treadmillLog.distance !== '') {
+        const num = parseFloat(state.treadmillLog.distance);
+        if (Number.isFinite(num) && num > 0) {
+          const converted = newUnit === 'mi' ? (num / KM_PER_MILE) : (num * KM_PER_MILE);
+          state.treadmillLog.distance = converted.toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+        }
+      }
+      state.distanceUnit = newUnit;
+      saveState();
+      renderTreadmillLogUI();
+      if (state.activeTab === 'progreso') renderProgress();
+      showToast(`Distancia en ${newUnit === 'km' ? 'kilómetros (km)' : 'millas (mi)'}`);
+    }
+
+    function renderTreadmillLogUI() {
+      const log = state.treadmillLog || createDefaultTreadmillLog();
+      const dUnit = state.distanceUnit || 'km';
+
+      const kmBtn = document.getElementById('tm-dist-km');
+      const miBtn = document.getElementById('tm-dist-mi');
+      if (kmBtn && miBtn) {
+        kmBtn.className = dUnit === 'km'
+          ? 'px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amberacc text-black transition'
+          : 'px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-400 transition';
+        miBtn.className = dUnit === 'mi'
+          ? 'px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amberacc text-black transition'
+          : 'px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-400 transition';
+      }
+
+      ['caminata', 'trote', 'carrera'].forEach(m => {
+        const b = document.getElementById(`tm-mode-${m}`);
+        if (!b) return;
+        b.className = log.mode === m
+          ? 'min-h-[34px] rounded-xl text-[11px] font-extrabold border transition bg-amberacc/20 border-amberacc/60 text-amberacc'
+          : 'min-h-[34px] rounded-xl text-[11px] font-bold border transition bg-bgdeep border-slate-800 text-slate-400 hover:text-slate-200';
+      });
+
+      const distLabel = document.getElementById('tm-dist-label');
+      if (distLabel) distLabel.textContent = `Distancia (${dUnit})`;
+
+      const minEl = document.getElementById('tm-input-min');
+      const distEl = document.getElementById('tm-input-dist');
+      const incEl = document.getElementById('tm-input-inc');
+      if (minEl && document.activeElement !== minEl) minEl.value = log.minutes || '';
+      if (distEl && document.activeElement !== distEl) distEl.value = log.distance || '';
+      if (incEl && document.activeElement !== incEl) incEl.value = log.incline !== undefined ? log.incline : '0';
+
+      updateTreadmillLiveSummary();
+    }
+
+    function updateTreadmillLiveSummary() {
+      const box = document.getElementById('tm-live-summary');
+      if (!box) return;
+      const log = state.treadmillLog || createDefaultTreadmillLog();
+      const dUnit = state.distanceUnit || 'km';
+      const mins = parseFloat(log.minutes) || 0;
+      const distRaw = parseFloat(log.distance) || 0;
+      const inc = parseFloat(log.incline) || 0;
+
+      if (mins <= 0 && distRaw <= 0) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const distKm = displayDistToKm(distRaw, dUnit);
+      const distMi = distKm / KM_PER_MILE;
+      const parts = [];
+
+      if (distKm > 0) {
+        const altStr = dUnit === 'km'
+          ? `${formatDistNum(distMi)} mi`
+          : `${formatDistNum(distKm)} km`;
+        parts.push(`<span class="text-amberacc font-bold">≈ ${altStr}</span>`);
+      }
+
+      if (distKm > 0 && mins > 0) {
+        const speedKmh = distKm / (mins / 60);
+        const speedDisp = dUnit === 'mi'
+          ? `${(speedKmh / KM_PER_MILE).toFixed(1)} mph`
+          : `${speedKmh.toFixed(1)} km/h`;
+        parts.push(`<span>Vel: <strong class="text-white">${speedDisp}</strong></span>`);
+      }
+
+      if (mins > 0) {
+        const baseMet = log.mode === 'carrera' ? 9.5 : log.mode === 'trote' ? 7.0 : 3.8;
+        const incBonus = Math.max(0, inc) * 0.35;
+        const estKcal = Math.round(((baseMet + incBonus) * 3.5 * 75 / 200) * mins);
+        parts.push(`<span class="text-emeraldacc font-semibold">~${estKcal} kcal est.</span>`);
+      }
+
+      box.innerHTML = parts.join('<span class="text-slate-600">•</span>');
+      box.classList.remove('hidden');
     }
 
     function renderTreadmillDoneUI() {
@@ -1764,38 +2168,77 @@
     // =========================================================================
     function finishWorkout() {
       const dayId = state.activeDay;
+      const routine = ROUTINES[dayId];
       const dayWorkouts = state.workouts[dayId] || {};
       let completedSets = 0;
       let totalVolume = 0;
+      const completedExercises = [];
 
-      Object.values(dayWorkouts).forEach(sets => {
-        sets.forEach(s => {
-          if (s.done) {
-            completedSets++;
-            totalVolume += (parseFloat(s.weight) || 0) * (parseInt(s.reps, 10) || 0);
-          }
-        });
+      routine.exercises.forEach(ex => {
+        const sets = dayWorkouts[ex.id] || [];
+        const doneSets = sets.filter(s => s.done);
+        if (doneSets.length > 0) {
+          let exMaxWeight = 0;
+          let exVol = 0;
+          doneSets.forEach(s => {
+            const w = parseFloat(s.weight) || 0;
+            const r = parseInt(s.reps, 10) || 0;
+            if (w > exMaxWeight) exMaxWeight = w;
+            exVol += w * r;
+          });
+          completedSets += doneSets.length;
+          totalVolume += exVol;
+          completedExercises.push({
+            id: ex.id,
+            name: ex.name,
+            muscle: ex.muscle,
+            sets: doneSets.length,
+            maxWeight: exMaxWeight,
+            volume: Math.round(exVol),
+            unit: state.unit
+          });
+        }
       });
 
-      if (completedSets === 0) {
-        showToast('Marca al menos una serie completada antes de finalizar.');
+      const tmLog = state.treadmillLog || createDefaultTreadmillLog();
+      const tmMinutes = parseFloat(tmLog.minutes) || 0;
+      const tmDistKm = displayDistToKm(tmLog.distance, state.distanceUnit || 'km');
+      const tmIncline = parseFloat(tmLog.incline) || 0;
+      const hasTreadmill = Boolean(state.treadmillDone || tmMinutes > 0 || tmDistKm > 0);
+
+      if (completedSets === 0 && !hasTreadmill) {
+        showToast('Marca al menos una serie o registra tu caminadora antes de finalizar.');
         return;
       }
 
+      const fallbackDuration = Math.max(
+        60,
+        Math.round(tmMinutes * 60) + completedSets * 90
+      );
       const durationSec = state.sessionStartTime
         ? Math.max(60, Math.floor((Date.now() - state.sessionStartTime) / 1000))
-        : completedSets * 90;
+        : fallbackDuration;
+
+      const treadmillRecord = hasTreadmill ? {
+        done: true,
+        mode: tmLog.mode || 'caminata',
+        minutes: tmMinutes > 0 ? tmMinutes : (treadmillInitial > 0 ? Math.round(treadmillInitial / 60) : 10),
+        distanceKm: Number(tmDistKm.toFixed(3)),
+        incline: tmIncline
+      } : null;
 
       const record = {
         id: Date.now(),
         dateISO: new Date().toISOString(),
         dayId: dayId,
-        dayTitle: ROUTINES[dayId].title,
+        dayTitle: completedSets > 0 ? routine.title : 'Cardio en Caminadora',
         durationSec: durationSec,
         completedSets: completedSets,
         totalVolume: Math.round(totalVolume),
         unit: state.unit,
-        treadmillDone: state.treadmillDone
+        treadmillDone: hasTreadmill,
+        treadmill: treadmillRecord,
+        exercises: completedExercises
       };
 
       state.history.unshift(record);
@@ -1803,11 +2246,25 @@
       ensureDayInitialized(dayId);
       state.sessionStartTime = null;
       state.treadmillDone = false;
+      state.treadmillLog = createDefaultTreadmillLog();
       skipRest();
       pauseTreadmill();
+      resetTreadmill();
       saveState();
       renderWorkoutTab();
       playGentleChime();
+
+      const dUnit = state.distanceUnit || 'km';
+      const cardioSummaryHtml = treadmillRecord ? `
+        <div class="bg-amberacc/10 border border-amberacc/30 rounded-xl p-2.5 text-xs text-slate-200 flex items-center justify-center gap-2">
+          <span>🏃</span>
+          <span>
+            <strong>${treadmillRecord.minutes} min</strong>
+            ${treadmillRecord.distanceKm > 0 ? ` • ${formatDistNum(kmToDisplayDist(treadmillRecord.distanceKm, dUnit))} ${dUnit}` : ''}
+            ${treadmillRecord.incline > 0 ? ` • Incl. ${treadmillRecord.incline}%` : ''}
+          </span>
+        </div>
+      ` : '';
 
       openModal(`
         <div class="text-center space-y-3">
@@ -1818,7 +2275,8 @@
           </div>
           <h3 class="text-xl font-extrabold text-white">¡Entrenamiento Completado!</h3>
           <p class="text-xs text-slate-400">Excelente trabajo. Tu progreso ya quedó guardado.</p>
-          <div class="grid grid-cols-3 gap-2 pt-2">
+          ${cardioSummaryHtml}
+          <div class="grid grid-cols-3 gap-2 pt-1">
             <div class="bg-bgdeep border border-cardborder rounded-xl p-2.5">
               <p class="text-[10px] text-slate-400">Tiempo</p>
               <p class="text-sm font-extrabold text-white">${Math.round(durationSec / 60)} min</p>
@@ -1860,19 +2318,169 @@
       `).join('');
     }
 
+    function getMondayOfDate(date) {
+      const d = new Date(date);
+      const dayOfWeek = (d.getDay() + 6) % 7;
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - dayOfWeek);
+      return d;
+    }
+
+    function getWeekKey(date) {
+      const m = getMondayOfDate(date);
+      return `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}-${String(m.getDate()).padStart(2, '0')}`;
+    }
+
+    function calculateWeeklyStreak() {
+      if (state.history.length === 0) return 0;
+      const activeWeeks = new Set(state.history.map(h => getWeekKey(new Date(h.dateISO))));
+      let streak = 0;
+      const cursor = getMondayOfDate(new Date());
+      // Si aún no entrena esta semana, revisa desde la semana pasada para no romper la racha a mitad de semana
+      if (!activeWeeks.has(getWeekKey(cursor))) {
+        cursor.setDate(cursor.getDate() - 7);
+      }
+      while (activeWeeks.has(getWeekKey(cursor))) {
+        streak++;
+        cursor.setDate(cursor.getDate() - 7);
+      }
+      return streak;
+    }
+
+    function setProgressChartMode(mode) {
+      state.progressChartMode = mode;
+      saveState();
+      renderProgressChart();
+    }
+
+    function renderProgressChart() {
+      const mode = state.progressChartMode || 'weeks';
+      ['weeks', 'volume', 'cardio'].forEach(m => {
+        const b = document.getElementById(`chart-tab-${m}`);
+        if (!b) return;
+        b.className = mode === m
+          ? 'px-2 py-1 rounded-md font-extrabold bg-emeraldacc text-black transition'
+          : 'px-2 py-1 rounded-md font-bold text-slate-400 hover:text-slate-200 transition';
+      });
+
+      const container = document.getElementById('progress-chart-container');
+      if (!container) return;
+
+      const dUnit = state.distanceUnit || 'km';
+      let items = [];
+      let barColor = '#10b981';
+      let subtitle = '';
+
+      if (mode === 'weeks') {
+        const nowMonday = getMondayOfDate(new Date());
+        for (let i = 5; i >= 0; i--) {
+          const wStart = new Date(nowMonday);
+          wStart.setDate(nowMonday.getDate() - i * 7);
+          const key = getWeekKey(wStart);
+          const count = state.history.filter(h => getWeekKey(new Date(h.dateISO)) === key).length;
+          const label = i === 0 ? 'Hoy' : `${wStart.getDate()}/${wStart.getMonth() + 1}`;
+          items.push({ label, value: count, display: `${count}` });
+        }
+        subtitle = 'Sesiones por semana (meta: 2-3)';
+      } else if (mode === 'volume') {
+        const recent = state.history.filter(h => (h.totalVolume || 0) > 0).slice(0, 7).reverse();
+        items = recent.map(h => {
+          const d = new Date(h.dateISO);
+          const conv = Math.round(convertWeightValue(h.totalVolume || 0, h.unit || 'lb', state.unit));
+          return {
+            label: `${d.getDate()}/${d.getMonth() + 1}`,
+            value: conv,
+            display: conv >= 1000 ? `${(conv / 1000).toFixed(1)}k` : `${conv}`
+          };
+        });
+        barColor = '#f59e0b';
+        subtitle = `Volumen por sesión (${state.unit})`;
+      } else {
+        const recent = state.history
+          .filter(h => h.treadmill && (h.treadmill.distanceKm > 0 || h.treadmill.minutes > 0))
+          .slice(0, 7)
+          .reverse();
+        const useDist = recent.some(h => h.treadmill.distanceKm > 0);
+        items = recent.map(h => {
+          const d = new Date(h.dateISO);
+          const val = useDist
+            ? kmToDisplayDist(h.treadmill.distanceKm || 0, dUnit)
+            : (h.treadmill.minutes || 0);
+          return {
+            label: `${d.getDate()}/${d.getMonth() + 1}`,
+            value: val,
+            display: useDist ? formatDistNum(val) : `${Math.round(val)}m`
+          };
+        });
+        barColor = '#38bdf8';
+        subtitle = useDist ? `Distancia en caminadora (${dUnit})` : 'Minutos en caminadora';
+      }
+
+      if (items.length === 0 || items.every(i => i.value === 0)) {
+        container.innerHTML = `
+          <div class="bg-bgdeep border border-slate-800 rounded-xl p-4 text-center text-xs text-slate-400">
+            Completa entrenamientos para ver tu gráfica de evolución aquí.
+          </div>
+        `;
+        return;
+      }
+
+      const maxVal = Math.max(...items.map(i => i.value), mode === 'weeks' ? 3 : 1);
+      const svgW = 300;
+      const svgH = 118;
+      const padX = 12;
+      const barAreaW = svgW - padX * 2;
+      const step = barAreaW / items.length;
+      const barW = Math.min(28, step * 0.56);
+
+      const barsSvg = items.map((item, idx) => {
+        const h = item.value > 0 ? Math.max(8, Math.round((item.value / maxVal) * 68)) : 3;
+        const x = padX + idx * step + (step - barW) / 2;
+        const y = 90 - h;
+        const cx = x + barW / 2;
+        const isLast = idx === items.length - 1;
+        return `
+          <rect x="${x.toFixed(1)}" y="${y}" width="${barW.toFixed(1)}" height="${h}" rx="5"
+            fill="${item.value > 0 ? barColor : '#1e293b'}" fill-opacity="${isLast ? '1' : '0.75'}" />
+          <text x="${cx.toFixed(1)}" y="${Math.max(12, y - 5)}" text-anchor="middle" fill="${item.value > 0 ? '#e2e8f0' : '#475569'}" font-size="9" font-weight="700">${item.display}</text>
+          <text x="${cx.toFixed(1)}" y="108" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="600">${item.label}</text>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <p class="text-[11px] text-slate-400 mb-1.5">${subtitle}</p>
+        <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-32 bg-bgdeep border border-slate-800 rounded-xl">
+          <line x1="10" y1="90" x2="${svgW - 10}" y2="90" stroke="#1e293b" stroke-width="1.5" />
+          ${barsSvg}
+        </svg>
+      `;
+    }
+
+    function toggleHistoryDetails(recId) {
+      const el = document.getElementById(`hist-detail-${recId}`);
+      const chev = document.getElementById(`hist-chev-${recId}`);
+      if (el) el.classList.toggle('hidden');
+      if (chev) chev.classList.toggle('rotate-180');
+    }
+
     function renderProgress() {
+      const dUnit = state.distanceUnit || 'km';
       document.getElementById('unit-btn-lb').className = state.unit === 'lb'
-        ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emeraldacc text-black'
-        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400';
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emeraldacc text-black'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400';
       document.getElementById('unit-btn-kg').className = state.unit === 'kg'
-        ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emeraldacc text-black'
-        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400';
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emeraldacc text-black'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400';
+      document.getElementById('dist-btn-km').className = dUnit === 'km'
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amberacc text-black'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400';
+      document.getElementById('dist-btn-mi').className = dUnit === 'mi'
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amberacc text-black'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400';
 
       const now = new Date();
       const dayOfWeek = (now.getDay() + 6) % 7;
-      const monday = new Date(now);
-      monday.setHours(0, 0, 0, 0);
-      monday.setDate(now.getDate() - dayOfWeek);
+      const monday = getMondayOfDate(now);
 
       const trainedDayIndices = new Set();
       let weeklyCount = 0;
@@ -1885,6 +2493,39 @@
         }
       });
 
+      const totalSessions = state.history.length;
+      const totalSets = state.history.reduce((acc, h) => acc + (h.completedSets || 0), 0);
+      const totalMinutes = Math.round(state.history.reduce((acc, h) => acc + (h.durationSec || 0), 0) / 60);
+      const totalVolConverted = Math.round(
+        state.history.reduce((acc, h) => acc + convertWeightValue(h.totalVolume || 0, h.unit || 'lb', state.unit), 0)
+      );
+
+      // Nivel y racha motivadora
+      const streak = calculateWeeklyStreak();
+      const levels = [
+        { min: 0, label: 'Nivel 1 • Iniciando', title: 'Tu primer paso cuenta' },
+        { min: 1, label: 'Nivel 2 • En Ritmo', title: '¡Ya rompiste la inercia!' },
+        { min: 5, label: 'Nivel 3 • Constante', title: 'El hábito está tomando forma' },
+        { min: 12, label: 'Nivel 4 • Fuerte', title: 'Tu constancia ya se nota' },
+        { min: 25, label: 'Nivel 5 • Imparable', title: 'Disciplina de acero' }
+      ];
+      const currentLevel = [...levels].reverse().find(l => totalSessions >= l.min) || levels[0];
+      document.getElementById('level-badge').textContent = currentLevel.label;
+      document.getElementById('motivation-title').textContent = currentLevel.title;
+      document.getElementById('streak-value').textContent = `${streak} ${streak === 1 ? 'sem' : 'sem'}`;
+
+      let motivSub = '';
+      if (totalSessions === 0) {
+        motivSub = 'Completa tu primera sesión hoy (aunque sean 10 min de caminadora o 1 ejercicio) para encender tu racha.';
+      } else if (weeklyCount >= 3) {
+        motivSub = `¡Semana perfecta (${weeklyCount}/3)! Llevas ${totalSessions} sesiones acumuladas. Descansa bien y recupera músculos.`;
+      } else {
+        const missing = Math.max(1, 3 - weeklyCount);
+        motivSub = `Llevas ${weeklyCount} de 3 días esta semana. Te ${missing === 1 ? 'falta 1 sesión' : `faltan ${missing} sesiones`} para completar tu meta semanal.`;
+      }
+      document.getElementById('motivation-subtitle').textContent = motivSub;
+
+      // Meta semanal
       const pct = Math.min(100, Math.round((weeklyCount / 3) * 100));
       document.getElementById('weekly-goal-text').innerHTML = `${weeklyCount} / 3 <span class="text-sm font-semibold text-emeraldacc">días</span>`;
       document.getElementById('weekly-progress-bar').style.width = `${pct}%`;
@@ -1921,14 +2562,128 @@
         `;
       }).join('');
 
-      const totalSessions = state.history.length;
-      const totalSets = state.history.reduce((acc, h) => acc + h.completedSets, 0);
-      const totalVol = state.history.reduce((acc, h) => acc + h.totalVolume, 0);
+      // Estadísticas totales
+      const timeStr = totalMinutes >= 60
+        ? `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m acumulados`
+        : `${totalMinutes} min acumulados`;
+      document.getElementById('stat-total-sessions').textContent = `${totalSessions} ${totalSessions === 1 ? 'sesión' : 'sesiones'}`;
+      document.getElementById('stat-total-time').textContent = timeStr;
+      document.getElementById('stat-total-volume').textContent = totalVolConverted > 999
+        ? `${(totalVolConverted / 1000).toFixed(1)}k ${state.unit}`
+        : `${totalVolConverted} ${state.unit}`;
+      document.getElementById('stat-total-sets').textContent = `${totalSets} series completadas`;
 
-      document.getElementById('stat-total-sessions').textContent = totalSessions;
-      document.getElementById('stat-total-sets').textContent = totalSets;
-      document.getElementById('stat-total-volume').textContent = totalVol > 999 ? `${(totalVol / 1000).toFixed(1)}k` : totalVol;
+      // Resumen de Caminadora / Cardio
+      let cardioSessions = 0;
+      let totalCardioKm = 0;
+      let totalCardioMin = 0;
+      let inclineSum = 0;
+      let inclineCount = 0;
+      let maxIncline = 0;
 
+      state.history.forEach(h => {
+        if (h.treadmill) {
+          cardioSessions++;
+          totalCardioKm += (h.treadmill.distanceKm || 0);
+          totalCardioMin += (h.treadmill.minutes || 0);
+          if (typeof h.treadmill.incline === 'number') {
+            inclineSum += h.treadmill.incline;
+            inclineCount++;
+            if (h.treadmill.incline > maxIncline) maxIncline = h.treadmill.incline;
+          }
+        } else if (h.treadmillDone) {
+          cardioSessions++;
+          totalCardioMin += 10;
+        }
+      });
+
+      const primaryDist = kmToDisplayDist(totalCardioKm, dUnit);
+      const altUnit = dUnit === 'km' ? 'mi' : 'km';
+      const altDist = kmToDisplayDist(totalCardioKm, altUnit);
+      const avgIncline = inclineCount > 0 ? (inclineSum / inclineCount).toFixed(1).replace(/\.0$/, '') : '0';
+
+      document.getElementById('cardio-sessions-count').textContent = `${cardioSessions} ${cardioSessions === 1 ? 'sesión registrada' : 'sesiones registradas'}`;
+      document.getElementById('cardio-alt-dist').textContent = `≈ ${formatDistNum(altDist)} ${altUnit}`;
+      document.getElementById('stat-cardio-dist').textContent = `${formatDistNum(primaryDist)} ${dUnit}`;
+      document.getElementById('stat-cardio-min').textContent = `${Math.round(totalCardioMin)} min`;
+      document.getElementById('stat-cardio-inc').textContent = `${avgIncline}% prom`;
+
+      // Gráfica SVG
+      renderProgressChart();
+
+      // Récords personales (PRs) y evolución por ejercicio
+      const exMap = {};
+      // Recorrer de más antiguo a más reciente para calcular mejora (primero vs mejor)
+      [...state.history].reverse().forEach(h => {
+        if (!Array.isArray(h.exercises)) return;
+        h.exercises.forEach(ex => {
+          if (!ex.maxWeight || ex.maxWeight <= 0) return;
+          const wConv = Math.round(convertWeightValue(ex.maxWeight, ex.unit || h.unit || 'lb', state.unit) * 10) / 10;
+          if (!exMap[ex.id]) {
+            exMap[ex.id] = { name: ex.name, muscle: ex.muscle, first: wConv, best: wConv, last: wConv, count: 1 };
+          } else {
+            exMap[ex.id].last = wConv;
+            exMap[ex.id].count++;
+            if (wConv > exMap[ex.id].best) exMap[ex.id].best = wConv;
+          }
+        });
+      });
+
+      const prList = Object.values(exMap).sort((a, b) => b.best - a.best).slice(0, 6);
+      const prContainer = document.getElementById('pr-container');
+      if (prList.length === 0) {
+        prContainer.innerHTML = `
+          <div class="bg-bgdeep border border-slate-800 rounded-xl p-3.5 text-center text-xs text-slate-400">
+            Al finalizar sesiones con peso registrado verás aquí tus récords y cuánto has subido en cada máquina.
+          </div>
+        `;
+      } else {
+        prContainer.innerHTML = prList.map(pr => {
+          const gain = Math.round((pr.best - pr.first) * 10) / 10;
+          return `
+            <div class="bg-bgdeep border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate">${pr.name}</p>
+                <p class="text-[10px] text-slate-400">${pr.muscle} • ${pr.count} ${pr.count === 1 ? 'registro' : 'registros'}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-sm font-extrabold text-emeraldacc">${pr.best} ${state.unit}</p>
+                ${gain > 0
+                  ? `<span class="text-[10px] font-bold text-amberacc">+${gain} ${state.unit} ↑</span>`
+                  : `<span class="text-[10px] text-slate-500">Base inicial</span>`
+                }
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Logros / Hitos
+      const achievements = [
+        { icon: '🚀', title: 'Primer Paso', desc: '1 sesión completada', unlocked: totalSessions >= 1 },
+        { icon: '🔥', title: 'Semana 3/3', desc: '3 días en una semana', unlocked: weeklyCount >= 3 },
+        { icon: '💪', title: '5 Sesiones', desc: 'Creando el hábito', unlocked: totalSessions >= 5 },
+        { icon: '⚡', title: '50 Series', desc: 'Fuerza acumulada', unlocked: totalSets >= 50 },
+        { icon: '🏃', title: '10 km Cardio', desc: 'En caminadora', unlocked: totalCardioKm >= 10 },
+        { icon: '⛰️', title: 'Subida 5%+', desc: 'Inclinación ≥ 5%', unlocked: maxIncline >= 5 }
+      ];
+      const unlockedCount = achievements.filter(a => a.unlocked).length;
+      document.getElementById('achievements-count').textContent = `${unlockedCount} / ${achievements.length}`;
+      document.getElementById('achievements-container').innerHTML = achievements.map(a => `
+        <div class="rounded-xl p-2.5 border flex items-center gap-2 ${
+          a.unlocked
+            ? 'bg-emeraldacc/10 border-emeraldacc/40 text-white'
+            : 'bg-bgdeep border-slate-800 text-slate-500 opacity-70'
+        }">
+          <span class="text-lg leading-none ${a.unlocked ? '' : 'grayscale'}">${a.icon}</span>
+          <div class="min-w-0">
+            <p class="text-[11px] font-extrabold truncate">${a.title}</p>
+            <p class="text-[10px] ${a.unlocked ? 'text-slate-300' : 'text-slate-500'} truncate">${a.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Historial reciente desplegable
       const histContainer = document.getElementById('history-container');
       if (state.history.length === 0) {
         histContainer.innerHTML = `
@@ -1937,20 +2692,48 @@
           </div>
         `;
       } else {
+        const modeLabels = { caminata: 'Caminata', trote: 'Trote', carrera: 'Carrera' };
         histContainer.innerHTML = state.history.map(h => {
           const d = new Date(h.dateISO);
           const dateStr = d.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+          const volDisp = Math.round(convertWeightValue(h.totalVolume || 0, h.unit || 'lb', state.unit));
+          const tm = h.treadmill;
+          const tmChip = tm
+            ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-amberacc/15 text-amberacc mt-1.5">
+                🏃 ${modeLabels[tm.mode] || 'Cardio'} ${tm.minutes}m${tm.distanceKm > 0 ? ` • ${formatDistNum(kmToDisplayDist(tm.distanceKm, dUnit))} ${dUnit}` : ''}${tm.incline > 0 ? ` • ${tm.incline}%` : ''}
+              </span>`
+            : (h.treadmillDone ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-amberacc/15 text-amberacc mt-1.5">🏃 Caminadora completada</span>` : '');
+
+          const hasDetails = Array.isArray(h.exercises) && h.exercises.length > 0;
+          const detailsHtml = hasDetails
+            ? h.exercises.map(ex => {
+                const exW = Math.round(convertWeightValue(ex.maxWeight || 0, ex.unit || h.unit || 'lb', state.unit) * 10) / 10;
+                return `
+                  <div class="flex items-center justify-between text-[11px] py-1 border-b border-slate-800/70 last:border-0">
+                    <span class="text-slate-300 truncate pr-2">${ex.name}</span>
+                    <span class="text-emeraldacc font-bold shrink-0">${ex.sets} ser${exW > 0 ? ` • ${exW} ${state.unit}` : ''}</span>
+                  </div>
+                `;
+              }).join('')
+            : `<p class="text-[11px] text-slate-500">Sesión registrada sin desglose individual de ejercicios.</p>`;
+
           return `
-            <div class="bg-cardbg border border-cardborder rounded-2xl p-3.5 flex items-center justify-between gap-2">
-              <div>
-                <p class="text-[11px] text-emeraldacc font-bold uppercase">${dateStr}</p>
-                <h4 class="text-sm font-bold text-white">${h.dayTitle}</h4>
-                <p class="text-xs text-slate-400 mt-0.5">${Math.round(h.durationSec / 60)} min • ${h.completedSets} series • ${h.totalVolume} ${h.unit}</p>
-              </div>
-              <div class="w-9 h-9 rounded-xl bg-emeraldacc/15 text-emeraldacc flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
+            <div class="bg-cardbg border border-cardborder rounded-2xl p-3.5">
+              <button onclick="toggleHistoryDetails(${h.id})" class="w-full text-left flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[11px] text-emeraldacc font-bold uppercase">${dateStr}</p>
+                  <h4 class="text-sm font-bold text-white truncate">${h.dayTitle}</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">${Math.round((h.durationSec || 0) / 60)} min • ${h.completedSets || 0} series • ${volDisp} ${state.unit}</p>
+                  ${tmChip}
+                </div>
+                <div class="w-8 h-8 rounded-xl bg-slate-800/80 text-slate-400 flex items-center justify-center shrink-0">
+                  <svg id="hist-chev-${h.id}" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </button>
+              <div id="hist-detail-${h.id}" class="hidden mt-3 pt-2.5 border-t border-slate-800">
+                ${detailsHtml}
               </div>
             </div>
           `;
@@ -2018,6 +2801,7 @@
       ensureDayInitialized(state.activeDay);
       state.sessionStartTime = null;
       state.treadmillDone = false;
+      state.treadmillLog = createDefaultTreadmillLog();
       saveState();
       renderWorkoutTab();
       closeModal();
@@ -2031,11 +2815,18 @@
             <h3 class="text-base font-extrabold text-white">Respaldo y Datos</h3>
             <button onclick="closeModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">&times;</button>
           </div>
-          <p class="text-xs text-slate-400">Tus datos se guardan localmente en tu iPhone.</p>
+          <p class="text-xs text-slate-400">Tus datos se guardan localmente en tu iPhone. Puedes copiarlos o restaurarlos aquí.</p>
           <button onclick="copyBackupData()" class="w-full min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 text-emeraldacc font-bold text-xs">
-            Copiar respaldo (JSON)
+            📋 Copiar respaldo (JSON)
           </button>
-          <button onclick="confirmClearHistory()" class="w-full min-h-[44px] rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-400 font-bold text-xs">
+          <div class="space-y-1.5 pt-1 border-t border-slate-800">
+            <label for="backup-import-input" class="block text-[11px] font-semibold text-slate-300">Restaurar desde respaldo:</label>
+            <textarea id="backup-import-input" rows="3" placeholder='Pega aquí tu respaldo JSON...' class="w-full bg-bgdeep border border-slate-700 focus:border-emeraldacc focus:outline-none rounded-xl p-2.5 text-[11px] text-slate-200 font-mono"></textarea>
+            <button onclick="importBackupData()" class="w-full min-h-[42px] rounded-xl bg-emeraldacc/20 hover:bg-emeraldacc/30 text-emeraldacc font-bold text-xs">
+              Restaurar respaldo
+            </button>
+          </div>
+          <button onclick="confirmClearHistory()" class="w-full min-h-[42px] rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-400 font-bold text-xs">
             Borrar todo el historial
           </button>
         </div>
@@ -2043,8 +2834,20 @@
     }
 
     function copyBackupData() {
+      const jsonStr = JSON.stringify(state);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonStr).then(() => {
+          showToast('Respaldo copiado al portapapeles');
+          closeModal();
+        }).catch(() => fallbackCopyText(jsonStr));
+      } else {
+        fallbackCopyText(jsonStr);
+      }
+    }
+
+    function fallbackCopyText(text) {
       const textarea = document.createElement('textarea');
-      textarea.value = JSON.stringify(state);
+      textarea.value = text;
       document.body.appendChild(textarea);
       textarea.select();
       try {
@@ -2055,6 +2858,35 @@
       }
       document.body.removeChild(textarea);
       closeModal();
+    }
+
+    function importBackupData() {
+      const input = document.getElementById('backup-import-input');
+      if (!input || !input.value.trim()) {
+        showToast('Pega primero tu respaldo JSON.');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(input.value.trim());
+        if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.history)) {
+          showToast('El texto pegado no es un respaldo válido.');
+          return;
+        }
+        state = {
+          ...state,
+          ...parsed,
+          treadmillLog: { ...createDefaultTreadmillLog(), ...(parsed.treadmillLog || {}) }
+        };
+        ensureDayInitialized(state.activeDay || 'A');
+        saveState();
+        renderSoundButton();
+        renderWorkoutTab();
+        renderProgress();
+        closeModal();
+        showToast('¡Respaldo restaurado correctamente!');
+      } catch (e) {
+        showToast('Error al leer el JSON. Verifica que esté completo.');
+      }
     }
 
     function confirmClearHistory() {
